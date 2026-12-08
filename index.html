@@ -77,7 +77,8 @@
         .hero {
             height: 85vh;
             background: linear-gradient(to right, rgba(13,27,42,0.85) 30%, rgba(13,27,42,0.2)), 
-                        url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600');
+            url(https://scontent.fevn6-5.fna.fbcdn.net/v/t39.99422-6/934326182_1154467913844218_681249924359836902_n.png?stp=dst-jpg_tt6&cstp=mx1472x702&ctp=s1472x702&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=dbKwQE9zCX0Q7kNvwHj-lJI&_nc_oc=AdrsLYxrLRQ-m_DUv19qPCR4xnn5ZPXVfvJP0rbnq8y79xc_Zq9vEuCfUNPk_aXv1h4&_nc_zt=14&_nc_ht=scontent.fevn6-5.fna&_nc_gid=BhWwqzOCahUCyU3206m98Q&_nc_ss=783a8&oh=00_AQWi-gdf4K1cNaYWchFuU0dCpQ71Stc1WT1S3KMwaQuecg&oe=6B1E261A);
+                        /* url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600'); */
             background-size: cover;
             background-position: center;
             display: flex;
@@ -858,7 +859,446 @@ footer {
   body {
     top: 0 !important;
   }
+
+  /* Ձյան շերտը (չի խանգարում սեղմելուն) */
+#snow-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Ամանորյա հետհաշվարկի բլոկ */
+.ny-countdown-bar {
+  background: linear-gradient(135deg, #0b162c 0%, #16284c 100%);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-bottom: 2px solid #d4af37;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.ny-countdown-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3d078;
+  letter-spacing: 0.5px;
+}
+
+.ny-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ny-time-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-width: 52px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.ny-time-box span {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.ny-time-box small {
+  font-size: 10px;
+  color: #cbd5e1;
+  text-transform: uppercase;
+}
+
+.ny-sep {
+  font-size: 18px;
+  font-weight: bold;
+  color: #f3d078;
+}
+
+/* Դեսքթոփի վրա կողք կողքի կլինի */
+@media (min-width: 768px) {
+  .ny-countdown-bar {
+    flex-direction: row;
+    gap: 20px;
+    padding: 12px 20px;
+  }
+}
+
+/* Մատով կպնելիս թափվող ոսկեգույն կայծեր */
+.touch-sparkle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, #fff6cc 0%, #f3d078 60%, transparent 100%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Նուրբ տոնական լույսերի գիծ header-ի տակ */
+.ny-garland {
+  height: 4px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #d4af37 0px, #d4af37 12px,
+    transparent 12px, transparent 24px,
+    #e11d48 24px, #e11d48 36px,
+    transparent 36px, transparent 48px,
+    #10b981 48px, #10b981 60px,
+    transparent 60px, transparent 72px
+  );
+  animation: garlandGlow 2s infinite alternate;
+}
+
+@keyframes garlandGlow {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
  
+
+/* 1. ՁՄԵՌ ՊԱՊԻ ԳԼԽԱՐԿՈՎ ԿՈՒՐՍՈՐ (Միայն համակարգչի համար) */
+@media (pointer: fine) {
+  body {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M6 22 C8 10, 18 5, 26 12 C23 15, 22 19, 22 22 Z' fill='%23dc2626'/><rect x='4' y='20' width='20' height='5' rx='2.5' fill='%23ffffff'/><circle cx='27' cy='12' r='3' fill='%23ffffff'/></svg>") 4 4, auto;
+  }
+  a, button, select, input, .property-card {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M6 22 C8 10, 18 5, 26 12 C23 15, 22 19, 22 22 Z' fill='%23f59e0b'/><rect x='4' y='20' width='20' height='5' rx='2.5' fill='%23ffffff'/><circle cx='27' cy='12' r='3' fill='%23ffffff'/></svg>") 4 4, pointer;
+  }
+}
+
+/* 2. ՁՄԵՌ ՊԱՊԻ ՍԱՀՆԱԿԻ ԱՆԻՄԱՑԻԱ */
+.santa-sleigh {
+  position: fixed;
+  top: 75px;
+  left: -220px;
+  z-index: 9998;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(243, 208, 120, 0.5));
+}
+
+.santa-sleigh.fly {
+  animation: flyAcross 9s linear forwards;
+}
+
+@keyframes flyAcross {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-3deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(calc(50vw + 110px)) translateY(-18px) rotate(2deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 260px)) translateY(-5px) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+/* Հեռախոսի վրա սահնակը մի փոքր ավելի կոմպակտ կլինի */
+@media (max-width: 767px) {
+  .santa-sleigh svg {
+    width: 120px;
+    height: auto;
+  }
+}
+
+/* 3. ՏՈՆԱԿԱՆ ԵՐԱԺՇՏՈՒԹՅԱՆ ԿՈՃԱԿ (Ներքևի ձախ անկյունում, որ WhatsApp-ի կոճակին չխանգարի) */
+.ny-music-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0b162c, #1e3a8a);
+  border: 2px solid #d4af37;
+  color: #ffffff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.ny-music-btn:active {
+  transform: scale(0.92);
+}
+
+.ny-music-btn.playing {
+  animation: bellRing 1.5s infinite ease-in-out;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+}
+
+@keyframes bellRing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(12deg); }
+  40% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); }
+  80% { transform: rotate(-8deg); }
+}
+
+/* ================= 1. ՁՅՈՒՆԱՊԱՏ ՔԱՐՏԵՐ (ԱՎՏՈՄԱՏ ԲՈԼՈՐ ՔԱՐՏԵՐԻ ՎՐԱ) ================= */
+.card {
+  position: relative;
+  overflow: visible !important; /* Որպեսզի ձյան շերտը քարտի եզրից սիրուն կախվի */
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover, .card:active {
+  border-color: #d4af37;
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.22);
+}
+
+/* Ձյան գլխարկ քարտի վերևի մասում */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 8px;
+  right: 8px;
+  height: 11px;
+  background: linear-gradient(180deg, #ffffff 60%, #e2e8f0 100%);
+  border-radius: 10px 10px 6px 6px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Փոքրիկ սառցալեզվակներ ձյան տակից */
+.card::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 20px;
+  width: 60px;
+  height: 8px;
+  background: radial-gradient(circle at 10px 0, #dddddd 5px, transparent 6px),
+              radial-gradient(circle at 32px 0, #c5c5c5 7px, transparent 8px),
+              radial-gradient(circle at 52px 0, #ffffff 4px, transparent 5px);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.card-image-wrapper {
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+/* ================= 2. ՓԱՅԼՈՂ «ՏՈՆԱԿԱՆ ԳԻՆ» ՊԻՏԱԿ ================= */
+.badge-festive {
+  position: absolute;
+  top: 14px;
+  left: 10px;
+  background: linear-gradient(135deg, #d4af37 0%, #f3d078 50%, #b48608 100%);
+  color: #0b162c;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 12px 12px;
+  border-radius: 6px;
+  z-index: 7;
+  box-shadow: 0 3px 10px rgba(212, 175, 55, 0.5);
+  overflow: hidden;
+}
+
+.badge-festive::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+  animation: shineSweep 2.5s infinite;
+}
+
+@keyframes shineSweep {
+  0% { left: -100%; }
+  50%, 100% { left: 150%; }
+}
+
+/* ================= 3. ՏՈՆԱԿԱՆ ԲԱԺԻՆՆԵՐԻ ՎԵՐՆԱԳՐԵՐ ================= */
+.section-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.section-title::before,
+.section-title::after {
+  content: "❄️";
+  font-size: 18px;
+  opacity: 0.85;
+  animation: spinSlow 8s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ================= 4. ՁՅԱՆ ԳՈՒՆԴ ԿՈՃԱԿ (Ներքևի ձախ անկյուն՝ զանգակի վերևում) ================= */
+.snow-globe-btn {
+  position: fixed;
+  bottom: 76px;
+  left: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+  border: 2px solid #f3d078;
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 15px rgba(185, 28, 28, 0.45);
+  animation: pulseGlobe 2.5s infinite;
+}
+
+@keyframes pulseGlobe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ================= 5. «ՀԱՋՈՂԱԿ ԱՌԱՋԱՐԿ» MODAL ՊԱՏՈՒՀԱՆ ================= */
+.lucky-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 22, 44, 0.82);
+  backdrop-filter: blur(6px);
+  z-index: 10001;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lucky-modal.open {
+  display: flex;
+  animation: fadeInModal 0.35s ease;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.lucky-modal-content {
+  background: linear-gradient(180deg, #0b162c 0%, #16284c 100%);
+  border: 2px solid #d4af37;
+  border-radius: 18px;
+  padding: 22px 18px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  color: #ffffff;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lucky-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.lucky-badge {
+  background: linear-gradient(90deg, #d4af37, #f3d078);
+  color: #0b162c;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.lucky-modal-content img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  margin-bottom: 12px;
+}
+
+.lucky-modal-content h3 {
+  font-size: 17px;
+  margin: 0 0 6px 0;
+  color: #ffffff;
+}
+
+.lucky-modal-content p {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin: 0 0 10px 0;
+}
+
+.lucky-price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #f3d078;
+  margin-bottom: 16px;
+}
+
+.lucky-go-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #d4af37, #f3d078);
+  color: #0b162c;
+  font-weight: 800;
+  font-size: 13px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
     </style>
 </head>
 
@@ -884,7 +1324,8 @@ footer {
       <div id="google_translate_element" style="display:none;"></div>
     <div  class="logo-section" >
         
-        <img href="#" src="https://i.ibb.co/Jww8mWnq/gavar-realty-png-logo-3.png"  alt="Logo" class="logo-img">
+        <!-- <img href="#" src="https://i.ibb.co/Jww8mWnq/gavar-realty-png-logo-3.png"  alt="Logo" class="logo-img"> -->
+        <img href="#" src="images/headerlogonew.jpeg"  alt="Logo" class="logo-img">
         <div href="#" class="logo-text">
             <h1>GAVAR</h1>
             <p style="margin-left: 8px;">  REALTY</p>
@@ -902,12 +1343,27 @@ footer {
     </nav>
 
     <a href="tel:+37443466663" class="btn-contact-top">Կապ մեզ հետ</a>
+  
 </header>
+<div class="ny-garland"></div>
 
+  
 <section class="hero">
     <div class="hero-content">
+        <div class="ny-countdown-bar">
+            <div class="ny-countdown-title">🎄 Ամանորին մնաց՝</div>
+            <div class="ny-timer">
+              <div class="ny-time-box"><span id="ny-days">00</span><small>Օր</small></div>
+              <div class="ny-sep">:</div>
+              <div class="ny-time-box"><span id="ny-hours">00</span><small>Ժամ</small></div>
+              <div class="ny-sep">:</div>
+              <div class="ny-time-box"><span id="ny-mins">00</span><small>Րոպե</small></div>
+              <div class="ny-sep">:</div>
+              <div class="ny-time-box"><span id="ny-secs">00</span><small>Վրկ</small></div>
+            </div>
+          </div>
         <h2>GAVAR REALTY</h2>
-        <p class="subtitle">Ձեր վստահելի անշարժ գույքի գործընկեր</p>
+        <p class="subtitle">Ձեր վստահելի անշարժ գույքի հասցեն</p>
 
         <div class="hero-features">
             <div class="feature-item">
@@ -931,6 +1387,11 @@ footer {
         <a href="#propertyGridApartments" class="btn-main">Տեսնել առաջարկները</a>
     </div>
  
+    <!-- ================= ԱՄԱՆՈՐՅԱ ՀԵՏՀԱՇՎԱՐԿ (COUNTDOWN) ================= -->
+
+  
+  <!-- Ձյան կոնտեյներ -->
+  <canvas id="snow-canvas"></canvas>
 </section>
 
 <div class="search-panel" id="properties">
@@ -1021,6 +1482,7 @@ footer {
                 <span class="badge"   >Տրվում է վարձով</span>
                 <span class="badge" style="margin-left: 260px;background-color:red"  >ՇՏԱՊ</span>
                 
+                
                 <button class="slide-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
                 <div class="slider-track">
                     <img src="images/yr0.1.jpg"onclick="openLightbox(this)">
@@ -1049,8 +1511,8 @@ footer {
 
         <div class="card" data-price="25000" data-city="գավառ" data-type="բնակարան" data-rooms="2">
             <div class="slider-box">
-                <span class="badge"   >Վաճառվում է</span>
-       
+                <!-- <span class="badge"   >Վաճառվում է</span> -->
+                <span class="badge-festive">🎄 Տոնական գին</span>
                 <button class="slide-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
                 <div class="slider-track">
                     
@@ -1079,8 +1541,11 @@ footer {
 
         <div class="card" data-price="36500" data-city="գավառ" data-type="բնակարան" data-rooms="3">
             <div class="slider-box">
-                <span class="badge"   >Վաճառվում է</span>
+                <!-- <span class="badge"   >Վաճառվում է</span>
+                 -->
+                 <span class="badge-festive">🎄 Տոնական գին</span>
                 <span class="badge" style="margin-left: 210px;background-color:rgb(183, 144, 96);"  >ԱՎՏՈՏՆԱԿՈՎ</span>
+                
                 <button class="slide-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
                 <div class="slider-track">
                     
@@ -1114,8 +1579,8 @@ footer {
 
         <div class="card" data-price="27000" data-city="գավառ" data-type="բնակարան" data-rooms="3">
             <div class="slider-box">
-                <span class="badge"   >Վաճառվում է</span>
-               
+                <!-- <span class="badge"   >Վաճառվում է</span> -->
+                <span class="badge-festive">🎄 Տոնական գին</span>
                 <button class="slide-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
                 <div class="slider-track">
                     <img src="images/mir2.jpeg"onclick="openLightbox(this)">
@@ -1233,7 +1698,8 @@ footer {
         </div>  -->
         <div class="card" data-price="31500" data-city="գավառ" data-type="բնակարան" data-rooms="4">
             <div class="slider-box">
-                <span class="badge"   >Վաճառվում է</span>
+                <!-- <span class="badge"   >Վաճառվում է</span> -->
+                <span class="badge-festive">🎄 Տոնական գին</span>
                 <button class="slide-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
                 <div class="slider-track">
                     <img src="images/gog1.jpeg"onclick="openLightbox(this)">
@@ -1295,8 +1761,8 @@ footer {
 
         <div class="card" data-price="30000" data-city="գավառ" data-type="բնակարան" data-rooms="3">
             <div class="slider-box">
-                <span class="badge"   >Վաճառվում է</span>
-        
+                <!-- <span class="badge"   >Վաճառվում է</span> -->
+                <span class="badge-festive">🎄 Տոնական գին</span>
                 <button class="slide-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
                 <div class="slider-track">
                     <img src="images/dve1.jpeg"onclick="openLightbox(this)">
@@ -1415,7 +1881,8 @@ footer {
         
         <div class="card" data-price="37000" data-city="գավառ" data-type="բնակարան" data-rooms="4">
             <div class="slider-box">
-                <span    class="badge">Վաճառվում է</span>
+                <!-- <span    class="badge">Վաճառվում է</span> -->
+                <span class="badge-festive">🎄 Տոնական գին</span>
                 <button class="slide-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
                 <div class="slider-track">
                     <img src="images/tik1.jpeg"onclick="openLightbox(this)">
@@ -1438,7 +1905,7 @@ footer {
             <div class="card-body">
                 <h3>4 Սենյակ, 96քմ , 5_րդ Հարկ</h3>
                 <span class="loc">Գավառ, Ազատության Փողոց</span>
-                <div class="price">35000$</div>
+                <div class="price">33000$</div>
             </div>
         </div> 
         <div class="card" data-price="47000" data-city="գավառ" data-type="բնակարան" data-rooms="3">
@@ -1616,9 +2083,10 @@ footer {
     
         <div id="propertyGridHouses" class="grid">
 
-            <div class="card"  data-price="49000" data-city="գավառ" data-type="տուն" data-rooms="3">
+            <div class="card"  data-price="47000" data-city="գավառ" data-type="տուն" data-rooms="3">
                 <div class="slider-box">
-                    <span class="badge" style="background:var(--primary)">Վաճառվում է</span>
+                    <!-- <span class="badge" style="background:var(--primary)">Վաճառվում է</span> -->
+                    <span class="badge-festive">🎄 Տոնական գին</span>
                     <button class="slide-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
                     <div class="slider-track">
                         <img src="images/robs1.jpeg"onclick="openLightbox(this)">
@@ -1647,7 +2115,7 @@ footer {
                 <div class="card-body">
                     <h3>Առանձնատուն 330քմ</h3>
                     <span class="loc">Գավառ, Միքայելյան  Փողոց</span>
-                    <div class="price">49000$</div>
+                    <div class="price">47000$</div>
                 </div>
             
             </div>
@@ -2063,6 +2531,66 @@ footer {
     <button class="modal-nav modal-next" onclick="changeLightboxImg(1)">&#10095;</button>
 </div>
 </div>
+<!-- ================= ՁՅԱՆ ԳՈՒՆԴ (SHAKE / SNOW GLOBE ԿՈՃԱԿ) ================= -->
+<button id="snow-globe-btn" class="snow-globe-btn" title="Թափահարիր հեռախոսը կամ սեղմիր՝ տոնական անակնկալի համար">
+    🔮
+  </button>
+  
+  <!-- ================= «ՕՐՎԱ ՀԱՋՈՂԱԿ ԱՌԱՋԱՐԿ» ՊԱՏՈՒՀԱՆ ================= -->
+  <div id="lucky-modal" class="lucky-modal">
+    <div class="lucky-modal-content">
+      <button id="lucky-close" class="lucky-close">✕</button>
+      <div class="lucky-badge">✨ ՕՐՎԱ ՀԱՋՈՂԱԿ ԱՌԱՋԱՐԿԸ ✨</div>
+      <img id="lucky-img" src="" alt="Հաջողակ գույք">
+      <h3 id="lucky-title"></h3>
+      <p id="lucky-address"></p>
+      <div id="lucky-price" class="lucky-price"></div>
+      <button id="lucky-go-btn" class="lucky-go-btn">ԴԻՏԵԼ ԱՅՍ ԳՈՒՅՔԸ</button>
+    </div>
+  </div>
+ <!-- ================= ՁՄԵՌ ՊԱՊԻ ՍԱՀՆԱԿ ================= -->
+ <div id="santa-sleigh" class="santa-sleigh" aria-hidden="true">
+    <svg width="160" height="55" viewBox="0 0 220 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ոսկեգույն փայլող հետք -->
+      <path d="M0 55 Q 40 45, 80 52" stroke="url(#goldTrail)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+      <!-- Սահնակ -->
+      <path d="M65 55 C 55 55, 50 45, 55 38 L 95 38 C 102 38, 105 48, 98 55 Z" fill="#b91c1c" stroke="#f3d078" stroke-width="2"/>
+      <path d="M50 58 L 105 58 C 112 58, 115 52, 112 48" stroke="#f3d078" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Ձմեռ Պապ -->
+      <circle cx="80" cy="30" r="7" fill="#fca5a5"/>
+      <path d="M73 27 C 75 18, 86 18, 88 27 Z" fill="#dc2626"/>
+      <circle cx="89" cy="24" r="2.5" fill="#ffffff"/>
+      <path d="M74 32 Q 80 39, 86 32" fill="#ffffff"/>
+      <!-- Սանձեր -->
+      <path d="M95 42 L 155 42" stroke="#f3d078" stroke-width="1.2"/>
+      <!-- Եղջերու 1 -->
+      <g transform="translate(135, 28)">
+        <ellipse cx="14" cy="16" rx="10" ry="6" fill="#92400e"/>
+        <circle cx="23" cy="9" r="4.5" fill="#92400e"/>
+        <circle cx="27" cy="9" r="1.5" fill="#ef4444"/>
+        <path d="M22 5 L 20 0 M 22 3 L 25 1" stroke="#f3d078" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M8 21 L 5 28 M 19 21 L 23 28" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- Եղջերու 2 (առջևի) -->
+      <g transform="translate(172, 24)">
+        <ellipse cx="14" cy="16" rx="10" ry="6" fill="#b45309"/>
+        <circle cx="23" cy="9" r="4.5" fill="#b45309"/>
+        <circle cx="27.5" cy="9" r="1.8" fill="#ff0000"/>
+        <path d="M22 5 L 20 0 M 22 3 L 25 1" stroke="#f3d078" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M8 21 L 4 28 M 19 21 L 24 28" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <defs>
+        <linearGradient id="goldTrail" x1="0" y1="0" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f3d078" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#f3d078" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  
+  <!-- ================= ԱՄԱՆՈՐՅԱ ԵՐԱԺՇՏՈՒԹՅԱՆ ԿՈՃԱԿ ================= -->
+  <button id="ny-music-btn" class="ny-music-btn" title="Միացնել տոնական մեղեդին" aria-label="Տոնական երաժշտություն">
+    <span id="ny-music-icon">🔕</span>
 <script>
     function moveSlide(btn, direction) {
         const track = btn.parentElement.querySelector('.slider-track');
@@ -2270,8 +2798,271 @@ function checkSectionVisibility(gridId, sectionId) {
       }
     }
   </script>
+  <script>
+    // 1. ԱՄԱՆՈՐՅԱ ՀԵՏՀԱՇՎԱՐԿ
+    function updateNewYearCountdown() {
+      const now = new Date();
+      const nextYear = now.getFullYear() + 1;
+      const newYearDate = new Date(`January 1, ${nextYear} 00:00:00`);
+      const diff = newYearDate - now;
   
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+  
+        document.getElementById('ny-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('ny-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('ny-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('ny-secs').textContent = String(secs).padStart(2, '0');
+      }
+    }
+    setInterval(updateNewYearCountdown, 1000);
+    updateNewYearCountdown();
+  
+    // 2. ԹԵԹԵՎ ՁՅՈՒՆ (Օպտիմալացված մոբայլի համար)
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+  
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+  
+    // Հեռախոսի վրա 35 փաթիլ, համակարգչի վրա՝ 65, որ չծանրանա
+    const flakeCount = width < 768 ? 35 : 65;
+    const flakes = [];
+  
+    for (let i = 0; i < flakeCount; i++) {
+      flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.5 + 1,
+        d: Math.random() * 1 + 0.5,
+        wind: Math.random() * 0.5 - 0.25
+      });
+    }
+  
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      for (let i = 0; i < flakeCount; i++) {
+        const f = flakes[i];
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+      }
+      ctx.fill();
+      moveSnow();
+      requestAnimationFrame(drawSnow);
+    }
+  
+    function moveSnow() {
+      for (let i = 0; i < flakeCount; i++) {
+        const f = flakes[i];
+        f.y += f.d;
+        f.x += f.wind;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      }
+    }
+    drawSnow();
+  
+    // 3. ՄԱՏՈՎ ՀՊՎԵԼԻՍ ՈՍԿԵԳՈՒՅՆ ԿԱՅԾԵՐ (Mobile Touch & Click)
+    function createSparkles(x, y) {
+      for (let i = 0; i < 6; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'touch-sparkle';
+        spark.style.left = x + 'px';
+        spark.style.top = y + 'px';
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 20 + Math.random() * 25;
+        spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 700);
+      }
+    }
+  
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        createSparkles(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+  
+    document.addEventListener('click', (e) => {
+      createSparkles(e.clientX, e.clientY);
+    });
+
+    // 4. ՁՄԵՌ ՊԱՊԻ ՍԱՀՆԱԿԻ ԹՌԻՉՔԸ
+  const sleigh = document.getElementById('santa-sleigh');
+  function launchSanta() {
+    if (!sleigh) return;
+    sleigh.classList.remove('fly');
+    void sleigh.offsetWidth; // reset animation
+    sleigh.classList.add('fly');
+  }
+  // Առաջին թռիչքը՝ էջը բացելուց 3 վայրկյան հետո
+  setTimeout(launchSanta, 3000);
+  // Հետո՝ ամեն 22 վայրկյանը մեկ
+  setInterval(launchSanta, 22000);
+
+  // 5. ՏՈՆԱԿԱՆ ԶԱՆԳԱԿՆԵՐԻ ՄԵՂԵԴԻ (Առանց արտաքին ֆայլի)
+  const musicBtn = document.getElementById('ny-music-btn');
+  const musicIcon = document.getElementById('ny-music-icon');
+  let audioCtx = null;
+  let isPlaying = false;
+  let melodyTimer = null;
+
+  // Jingle Bells-ի նոտաները (հաճախականություն և տևողություն)
+  const jingleNotes = [
+    [659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
+    [659.25, 0.25], [659.25, 0.25], [659.25, 0.5],
+    [659.25, 0.25], [783.99, 0.25], [523.25, 0.35], [587.33, 0.15], [659.25, 0.8],
+    [698.46, 0.25], [698.46, 0.25], [698.46, 0.35], [698.46, 0.15],
+    [698.46, 0.25], [659.25, 0.25], [659.25, 0.25], [659.25, 0.25],
+    [659.25, 0.25], [587.33, 0.25], [587.33, 0.25], [659.25, 0.25], [587.33, 0.5], [783.99, 0.5]
+  ];
+
+  function playBellNote(freq, duration) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime); // Շատ մեղմ ու հաճելի ձայն
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration * 1.4);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration * 1.4);
+  }
+
+  function startMelody() {
+    let step = 0;
+    function nextNote() {
+      if (!isPlaying) return;
+      const [freq, dur] = jingleNotes[step];
+      playBellNote(freq, dur);
+      step = (step + 1) % jingleNotes.length;
+      melodyTimer = setTimeout(nextNote, dur * 1000 + 60);
+    }
+    nextNote();
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    isPlaying = !isPlaying;
+    if (isPlaying) {
+      musicBtn.classList.add('playing');
+      musicIcon.textContent = '🔔';
+      startMelody();
+    } else {
+      musicBtn.classList.remove('playing');
+      musicIcon.textContent = '🔕';
+      clearTimeout(melodyTimer);
+    }
+  });
+  // 6. ՀԵՌԱԽՈՍԸ ԹԱՓԱՀԱՐԵԼՈՒ (SHAKE) ԵՎ «ՀԱՋՈՂԱԿ ԱՌԱՋԱՐԿ» ՖՈՒՆԿՑԻԱ
+  const globeBtn = document.getElementById('snow-globe-btn');
+  const luckyModal = document.getElementById('lucky-modal');
+  const luckyClose = document.getElementById('lucky-close');
+  const luckyGoBtn = document.getElementById('lucky-go-btn');
+  let selectedCardElement = null;
+
+  function triggerWinterMagic() {
+    // 1. Ուժեղ ձյան փոթորիկ 4 վայրկյանով (եթե flakes զանգվածը կա)
+    if (typeof flakes !== 'undefined') {
+      flakes.forEach(f => { f.d *= 3.5; });
+      setTimeout(() => {
+        flakes.forEach(f => { f.d /= 3.5; });
+      }, 4000);
+    }
+
+    // 2. Վերցնում ենք էջի բոլոր գույքի քարտերից պատահական մեկը
+    const cards = document.querySelectorAll('.property-card');
+    if (cards.length === 0) return;
+
+    const randomCard = cards[Math.floor(Math.random() * cards.length)];
+    selectedCardElement = randomCard;
+
+    const img = randomCard.querySelector('img');
+    const title = randomCard.querySelector('.card-title, h3');
+    const address = randomCard.querySelector('.card-address, p');
+    const price = randomCard.querySelector('.card-price, .price');
+
+    if (img) document.getElementById('lucky-img').src = img.src;
+    if (title) document.getElementById('lucky-title').textContent = title.textContent;
+    if (address) document.getElementById('lucky-address').textContent = address.textContent;
+    if (price) document.getElementById('lucky-price').textContent = price.textContent;
+
+    if (luckyModal) luckyModal.classList.add('open');
+  }
+
+  // Սեղմելով ձյան գնդի կոճակին (նաև հարցնում է iPhone-ի shake թույլտվությունը)
+  if (globeBtn) {
+    globeBtn.addEventListener('click', function () {
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        DeviceMotionEvent.requestPermission().catch(() => {});
+      }
+      triggerWinterMagic();
+    });
+  }
+
+  if (luckyClose) {
+    luckyClose.addEventListener('click', () => luckyModal.classList.remove('open'));
+  }
+
+  if (luckyModal) {
+    luckyModal.addEventListener('click', (e) => {
+      if (e.target === luckyModal) luckyModal.classList.remove('open');
+    });
+  }
+
+  if (luckyGoBtn) {
+    luckyGoBtn.addEventListener('click', () => {
+      luckyModal.classList.remove('open');
+      if (selectedCardElement) {
+        selectedCardElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        selectedCardElement.style.boxShadow = '0 0 25px #f3d078';
+        setTimeout(() => { selectedCardElement.style.boxShadow = ''; }, 2500);
+      }
+    });
+  }
+
+  // Հեռախոսը թափահարելու (Shake) սենսորի ստուգում
+  let lastShake = 0;
+  window.addEventListener('devicemotion', function (e) {
+    const acc = e.accelerationIncludingGravity;
+    if (!acc) return;
+    const totalAcc = Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z);
+    if (totalAcc > 38) {
+      const now = Date.now();
+      if (now - lastShake > 5000) {
+        lastShake = now;
+        triggerWinterMagic();
+      }
+    }
+  });
+  </script>
   <!-- Google Translate-ի պաշտոնական սկրիպտը -->
   <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+ 
+  </button>
 </body>
 </html>
