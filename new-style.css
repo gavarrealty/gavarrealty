@@ -1,0 +1,988 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f4f6f9;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* Ձմեռ պապի գլխարկ կուրսոր (Desktop) */
+  @media (pointer: fine) {
+    body {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M6 22 C8 10, 18 5, 26 12 C23 15, 22 19, 22 22 Z' fill='%23dc2626'/><rect x='4' y='20' width='20' height='5' rx='2.5' fill='%23ffffff'/><circle cx='27' cy='12' r='3' fill='%23ffffff'/></svg>") 4 4, auto;
+    }
+    a, button, select, input, .card {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M6 22 C8 10, 18 5, 26 12 C23 15, 22 19, 22 22 Z' fill='%23f59e0b'/><rect x='4' y='20' width='20' height='5' rx='2.5' fill='%23ffffff'/><circle cx='27' cy='12' r='3' fill='%23ffffff'/></svg>") 4 4, pointer;
+    }
+  }
+  
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  
+  /* ================= 1. INDOORS-Ի ՆՄԱՆ STICKY HEADER ================= */
+  .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 15px rgba(15, 23, 42, 0.06);
+  }
+  
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b162c;
+  }
+  
+  .logo-icon {
+    font-size: 26px;
+  }
+  
+  .logo-texts {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .logo-main {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    color: #0b162c;
+  }
+  
+  .logo-sub {
+    font-size: 9px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.8px;
+  }
+  
+  .header-nav {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 14px;
+  }
+  
+  @media (min-width: 960px) {
+    .header-nav { display: flex; }
+  }
+  
+  .nav-pill {
+    border: none;
+    background: transparent;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  
+  .nav-pill:hover {
+    color: #0b162c;
+  }
+  
+  .nav-pill.active {
+    background: #0b162c;
+    color: #f3d078;
+    box-shadow: 0 2px 8px rgba(11, 22, 44, 0.2);
+  }
+  
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .header-phone {
+    display: none;
+    text-decoration: none;
+    color: #0b162c;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  
+  @media (min-width: 640px) {
+    .header-phone { display: inline-block; }
+  }
+  
+  .header-cta {
+    text-decoration: none;
+    background: linear-gradient(135deg, #0b162c, #1e3a8a);
+    color: #ffffff;
+    border: 1px solid #d4af37;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.2s;
+  }
+  
+  .header-cta:hover {
+    transform: translateY(-1px);
+  }
+  
+  .ny-garland {
+    height: 3px;
+    width: 100%;
+    background: repeating-linear-gradient(90deg, #d4af37 0 12px, transparent 12px 24px, #e11d48 24px 36px, transparent 36px 48px, #10b981 48px 60px, transparent 60px 72px);
+  }
+  
+  /* ================= 2. HERO BANNER ================= */
+  .hero-banner-section {
+    
+    background-image: #0b162c;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .hero-banner-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1600px;
+  }
+  
+  .hero-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .banner-hotspot {
+    position: absolute;
+    bottom: 22%;
+    height: 11%;
+    z-index: 5;
+  }
+  
+  .btn-view-properties { left: 6.2%; width: 15.8%; }
+  .btn-contact-us { left: 23.2%; width: 16.2%; }
+  
+  /* ================= 3. COUNTDOWN BAR ================= */
+  .ny-countdown-bar {
+    background: linear-gradient(135deg, #0b162c 0%, #16284c 100%);
+    color: #ffffff;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-bottom: 2px solid #d4af37;
+  }
+  
+  @media (min-width: 768px) {
+    .ny-countdown-bar { flex-direction: row; gap: 20px; }
+  }
+  
+  .ny-countdown-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f3d078;
+  }
+  
+  .ny-timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .ny-time-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 8px;
+    padding: 5px 10px;
+    min-width: 50px;
+    text-align: center;
+  }
+  
+  .ny-time-box span { display: block; font-size: 17px; font-weight: 800; }
+  .ny-time-box small { font-size: 9px; color: #cbd5e1; }
+  .ny-sep { color: #f3d078; font-weight: bold; }
+  
+  /* ================= 4. ՖԻԼՏՐԵՐ ԵՎ ԸՆԴԱՐՁԱԿ ԿԱՏԱԼՈԳ ================= */
+  .catalog-section {
+    padding: 28px 0 60px 0;
+  }
+  
+  .filter-bar {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .mobile-cats {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  
+  @media (min-width: 960px) {
+    .mobile-cats { display: none; }
+  }
+  
+  .filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 130px;
+  }
+  
+  .filter-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+  }
+  
+  .filter-group select,
+  .filter-group input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    background: #f8fafc;
+    color: #0f172a;
+    outline: none;
+  }
+  
+  .filter-group select:focus,
+  .filter-group input:focus {
+    border-color: #0b162c;
+    background: #ffffff;
+  }
+  
+  .reset-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 700;
+    font-size: 13px;
+    height: 41px;
+  }
+  
+  .catalog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0b162c;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .section-title::before {
+    content: "❄️";
+    font-size: 18px;
+  }
+  
+  .results-count {
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  
+  /* 4 ՍՅՈՒՆԱԿԱՆՈՑ ՑԱՆՑ (Բոլոր քարտերը միասին՝ առանց 3 հատանոց սահմանափակման) */
+  .properties-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  @media (min-width: 600px) {
+    .properties-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  
+  @media (min-width: 960px) {
+    .properties-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  
+  @media (min-width: 1240px) {
+    .properties-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  
+  /* ՊՐԵՄԻՈՒՄ ՔԱՐՏԵՐ (Ձյունապատ + Indoors ոճ) */
+  .card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: #d4af37;
+    box-shadow: 0 14px 30px rgba(212, 175, 55, 0.22);
+  }
+  
+  /* Ձյան գլխարկ քարտի վերևում */
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 8px;
+    right: 8px;
+    height: 10px;
+    background: linear-gradient(180deg, #ffffff 60%, #e2e8f0 100%);
+    border-radius: 10px 10px 6px 6px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    z-index: 6;
+    pointer-events: none;
+  }
+  
+  .card-img-box {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    border-radius: 15px 15px 0 0;
+    overflow: hidden;
+    background: #e2e8f0;
+  }
+  
+  .card-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  /* Տոնական գին պիտակ (Ձախ կողմում) */
+  .badge-festive {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    background: linear-gradient(135deg, #d4af37 0%, #f3d078 50%, #b48608 100%);
+    color: #0b162c;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 6px;
+    z-index: 7;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    height: fit-content;
+  }
+  
+  /* Կատեգորիայի պիտակ (Աջ կողմում) */
+  .badge-type {
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    background: rgba(11, 22, 44, 0.85);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 6px;
+    z-index: 7;
+    height: fit-content;
+  }
+  
+  .card-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  
+  .card-price {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0b162c;
+  }
+  
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.35;
+  }
+  
+  .card-address {
+    font-size: 12.5px;
+    color: #64748b;
+  }
+  
+  .card-meta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+  }
+  
+  /* ================= 5. FOOTER ================= */
+  .main-footer {
+    background: #0b162c;
+    color: #cbd5e1;
+    padding: 36px 0;
+    border-top: 2px solid #d4af37;
+  }
+  
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  @media (min-width: 768px) {
+    .footer-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  
+  .main-footer h3 {
+    color: #f3d078;
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+  
+  .main-footer p {
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 520px;
+    margin-bottom: 4px;
+  }
+  
+  .footer-contacts {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .footer-btn {
+    text-decoration: none;
+    background: #1e293b;
+    color: #ffffff;
+    border: 1px solid #d4af37;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  
+  .footer-btn.wa {
+    background: #16a34a;
+    border-color: #16a34a;
+  }
+  
+  /* ================= 6. ՏՈՆԱԿԱՆ ԷՖԵԿՏՆԵՐ ================= */
+  #snow-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  
+  .santa-sleigh {
+    position: fixed;
+    top: 75px;
+    left: -220px;
+    z-index: 9998;
+    pointer-events: none;
+  }
+  
+  .santa-sleigh.fly {
+    animation: flyAcross 9s linear forwards;
+  }
+  
+  @keyframes flyAcross {
+    0% { transform: translateX(0) translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateX(calc(100vw + 260px)) translateY(-10px); opacity: 0; }
+  }
+  
+  .ny-music-btn, .snow-globe-btn {
+    position: fixed;
+    left: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ny-music-btn {
+    bottom: 16px;
+    background: linear-gradient(135deg, #0b162c, #1e3a8a);
+    border: 2px solid #d4af37;
+  }
+  
+  .snow-globe-btn {
+    bottom: 70px;
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+    border: 2px solid #f3d078;
+  }
+  
+  .touch-sparkle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #fff6cc 0%, #f3d078 60%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    animation: sparkleFade 0.7s ease-out forwards;
+  }
+  
+  @keyframes sparkleFade {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); opacity: 0; }
+  }
+  
+  .lucky-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 22, 44, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 10001;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .lucky-modal.open { display: flex; }
+  
+  .lucky-modal-content {
+    background: linear-gradient(180deg, #0b162c 0%, #16284c 100%);
+    border: 2px solid #d4af37;
+    border-radius: 18px;
+    padding: 20px;
+    max-width: 350px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    color: #fff;
+  }
+  
+  .lucky-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+  
+  .lucky-badge {
+    background: linear-gradient(90deg, #d4af37, #f3d078);
+    color: #0b162c;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  
+  .lucky-modal-content img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  
+  .lucky-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #f3d078;
+    margin: 8px 0 14px 0;
+  }
+  
+  .lucky-go-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #d4af37, #f3d078);
+    color: #0b162c;
+    font-weight: 800;
+    border: none;
+    border-radius: 10px;
+  }
+  .realty-footer {
+    background-color: #0d1b2a !important; 
+    color: #ffffff !important;
+    padding: 60px 0 100px 0 !important; 
+    font-family: Arial, sans-serif !important;
+}
+
+.realty-container {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 25px !important;
+}
+
+
+.realty-footer-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important; 
+    gap: 40px !important;
+    margin-bottom: 50px !important;
+}
+
+
+.realty-logo-area img {
+    max-width: 160px !important;
+    margin-bottom: 20px !important;
+}
+
+.realty-text {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #bdc3c7 !important;
+}
+
+
+.realty-title {
+    font-size: 18px !important;
+    font-weight: bold !important;
+    margin-bottom: 20px !important;
+    position: relative !important;
+    padding-bottom: 10px !important;
+}
+
+.realty-title::after {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 45px !important;
+    height: 2px !important;
+    background-color: #B88F60 !important;
+}
+
+
+.realty-links, .realty-contacts {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.realty-links li, .realty-contacts li {
+    margin-bottom: 12px !important;
+    font-size: 14px !important;
+    color: #bdc3c7 !important;
+}
+
+.realty-links li a {
+    color: #bdc3c7 !important;
+    text-decoration: none !important;
+    transition: color 0.3s !important;
+}
+
+.realty-links li a:hover {
+    color: #ffffff !important;
+}
+
+
+.realty-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-top: 30px !important;
+    text-align: center !important;
+}
+
+.realty-social-icons {
+    margin-bottom: 20px !important;
+    color: #B88F60;
+}
+
+.realty-social-icons a {
+    color: #B88F60 !important;
+    font-size: 22px !important;
+    margin: 0 15px !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+}
+
+.realty-section-wrapper {
+    margin-bottom: 80px !important;  
+}
+
+.realty-section-wrapper .title-section {
+    margin-bottom: 30px !important;
+    text-align: center;
+}
+
+ 
+.load-more-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.filter-form div:last-child {
+    grid-column: 1 / -1 !important;  
+    width: 100% !important;
+}
+@media (max-width: 768px) {
+    .realty-footer-grid {
+        grid-template-columns: 1fr !important; 
+        text-align: center !important;
+    }
+
+    .realty-title::after {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    .realty-logo-area img {
+        margin: 0 auto 20px auto !important;
+    }
+}
+ 
+ 
+
+ 
+@media screen and (max-width: 1024px) {
+    .commercial-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+ 
+.commercial-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 20px !important;
+}
+  
+@media screen and (max-width: 768px) {
+    #propertyGridCommercial {
+        grid-template-columns: 1fr !important;
+    }
+}
+@media (max-width: 768px) {
+    .input-group select {
+        padding: 14px 16px;
+        font-size: 16px;  
+    }
+}
+        
+        .input-group { flex: 1; min-width: 150px; }
+        .input-group label { display: block; font-size: 11px; font-weight: 700; color: #888; margin-bottom: 8px; text-transform: uppercase; }
+        .input-group select { width: 100%; padding: 12px; border: 1px solid #eee; border-radius: 5px; background: #fafafa; outline: none; }
+        .btn-search { background: var(--primary); color: white; border: none; padding: 0 35px; border-radius: 5px; font-weight: 600; cursor: pointer; height: 45px; align-self: flex-end; transition: var(--transition); }
+        .btn-search:hover { background: var(--accent); }
+
+        /* Catalog Grid */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px 80px; }
+        .title-section { text-align: center; margin-bottom: 40px; }
+        .underline { width: 250px; height: 3px; background: var(--accent); margin: 10px auto; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .hidden { display: none; }
+
+        /* Card with Slider */
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: var(--transition); }
+        .card:hover { transform: translateY(-10px); }
+        
+        .slider-box { position: relative; height: 230px; overflow: hidden; }
+        .slider-track { display: flex; transition: transform 0.5s ease-in-out; height: 100%; }
+        .slider-track img { width: 100%; height: 100%; object-fit: cover; flex-shrink: 0; }
+        
+        .slide-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.4); color: white; border: none;
+            width: 35px; height: 35px; cursor: pointer; border-radius: 50%;
+            font-size: 18px; z-index: 5;
+        }
+        .slide-btn:hover { background: var(--accent); }
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        .badge { position: absolute; top: 15px; left: 15px; background: var(--primary); color: white; padding: 10px 12px; font-size: 14px; border-radius: 4px; z-index: 6; }
+        .card-body { padding: 20px; }
+        .card-body h3 { font-size: 17px; margin-bottom: 8px; color: #222; }
+        .loc { color: #888; font-size: 13px; margin-bottom: 15px; display: block; }
+        .price { font-size: 20px; font-weight: 700; color: var(--primary); }
+        .about-box { display: flex; gap: 50px; align-items: center; margin: 100px 0; flex-wrap: wrap; background-color: #e6e6e6;}
+        .about-img { flex: 1; min-width: 300px; border-radius: 15px; overflow: hidden; }
+        .about-img img { width: 100%; display: block; }
+        .about-text { flex: 1.2; min-width: 300px; }
+        .stats { display: flex; gap: 40px; margin-top: 30px; }
+        .stat-n { font-size: 24px; font-weight: 700; color: var(--gold); }
+        /* ՄԵՐ ՄԱՍԻՆ ԲԱԺԻՆ */
+.about-section {
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    background: #fff;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 10px;
+    position: relative;
+}
+ 
+.about-text h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 10px;
+}
+
+.about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    margin: 30px 0;
+}
+
+/* Վիճակագրության (Stats) դիզայնը */
+.about-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-item i {
+    font-size: 30px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+ 
+@media (max-width: 992px) {
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 5%;
+    }
+    .about-text h2::after { margin: 10px auto; }
+    .about-stats { justify-content: center; flex-wrap: wrap; }
+}
+    /* ================= ԿՈՄԵՐՑԻՈՆ ՔԱՐՏԻ ՀԱՏՈՒԿ ԲԻԶՆԵՍ ՈՃ ================= */
+.commercial-card {
+    border-color: rgba(30, 58, 138, 0.35);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+  
+  .badge-type.badge-comm {
+    background: linear-gradient(135deg, #1e3a8a, #0b162c);
+    color: #f3d078;
+    border: 1px solid rgba(243, 208, 120, 0.45);
+  }
+  
+  .commercial-card .card-meta {
+    background: #f1f5f9;
+    margin: 10px -15px -15px -15px;
+    padding: 10px 15px;
+    border-radius: 0 0 15px 15px;
+    border-top: 1px solid #e2e8f0;
+    color: #0b162c;
+  }
+  .lang-switcher { display: flex; background: #f1f5f9; padding: 3px; border-radius: 9px; gap: 2px; }
+.lang-btn { border: none; background: transparent; padding: 5px 7px; border-radius: 7px; font-size: 11px; font-weight: 800; color: #475569; cursor: pointer; }
+.lang-btn.active { background: #0b162c; color: #f3d078; }

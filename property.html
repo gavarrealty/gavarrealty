@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Գույքի մանրամասներ | GAVAR REALTY</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --navy: #0b162c;
+      --navy-light: #152544;
+      --gold: #d4af37;
+      --gold-soft: #f3d078;
+      --bg-page: #f6f7f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-bottom: 92px;
+    }
+
+    @media (min-width: 960px) {
+      body { padding-bottom: 48px; }
+    }
+
+    .icon-md { width: 18px; height: 18px; flex-shrink: 0; }
+    .icon-sm { width: 15px; height: 15px; flex-shrink: 0; }
+    .icon-xs { width: 13px; height: 13px; flex-shrink: 0; }
+
+    /* ================= ՎԵՐԻՆ ՆԱՎԻԳԱՑԻԱ ================= */
+    .prop-topbar {
+      background: rgba(11, 22, 44, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.2s;
+    }
+    .back-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--gold-soft);
+      letter-spacing: 0.8px;
+      text-decoration: none;
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .page-wrapper {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 14px 24px 14px;
+    }
+
+    @media (min-width: 768px) {
+      .page-wrapper { padding: 24px 20px 36px 20px; }
+    }
+
+    /* ================= ՎԵՐՆԱԳՐԻ ՀԱՏՎԱԾ ================= */
+    .listing-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .listing-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .id-badge {
+      background: var(--navy);
+      color: var(--gold-soft);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      letter-spacing: 0.4px;
+    }
+
+    .cat-top-badge {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border-light);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    .listing-title-area h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 8px 0;
+      line-height: 1.28;
+    }
+
+    @media (min-width: 768px) {
+      .listing-title-area h1 { font-size: 28px; }
+    }
+
+    .listing-address-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(11, 22, 44, 0.04);
+    }
+
+    /* ================= ՖՈՏՈԳԱԼԵՐԵԱ (MOBILE CAROUSEL + DESKTOP BENTO GRID) ================= */
+    .gallery-wrapper {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--navy);
+      box-shadow: 0 10px 30px rgba(11, 22, 44, 0.12);
+      margin-bottom: 22px;
+    }
+
+    /* Հեռախոսի վրա՝ սահող նկարներ (Horizontal Snap Scroll) */
+    .mobile-photo-strip {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      height: 310px;
+    }
+    .mobile-photo-strip::-webkit-scrollbar { display: none; }
+
+    .mobile-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      cursor: pointer;
+    }
+
+    .mobile-slide-blur {
+      position: absolute;
+      inset: -15px;
+      width: calc(100% + 30px);
+      height: calc(100% + 30px);
+      object-fit: cover;
+      filter: blur(18px) brightness(0.45);
+      z-index: 1;
+    }
+
+    .mobile-slide-img {
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .mobile-counter-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(11, 22, 44, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 20px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Համակարգչի վրա՝ Indoors.am 5-նկարանոց ցանց */
+    .desktop-bento-grid {
+      display: none;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+      height: 460px;
+      background: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-photo-strip,
+      .mobile-counter-pill { display: none; }
+      .desktop-bento-grid { display: grid; }
+    }
+
+    .bento-main {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--navy);
+    }
+
+    .bento-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      height: 100%;
+    }
+
+    .bento-item {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--navy);
+    }
+
+    .desktop-bento-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .bento-main:hover img,
+    .bento-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .show-all-photos-btn {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--navy);
+      border: 1px solid rgba(11, 22, 44, 0.15);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      z-index: 6;
+    }
+
+    /* ================= ՀԻՄՆԱԿԱՆ 2 ՍՅՈՒՆԱԿԱՆԻ ԲՈՎԱՆԴԱԿՈՒԹՅՈՒՆ ================= */
+    .prop-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .prop-container > div { min-width: 0; }
+
+    @media (min-width: 960px) {
+      .prop-container {
+        grid-template-columns: 1.65fr 1fr;
+        align-items: start;
+        gap: 28px;
+      }
+    }
+
+    .content-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .content-card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 16px 0;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .title-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(11, 22, 44, 0.06);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Բնութագրերի ցանց */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .specs-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    }
+
+    .spec-item {
+      background: #f8fafc;
+      padding: 13px;
+      border-radius: 13px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .spec-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .spec-label { font-size: 11.5px; color: var(--text-muted); display: block; margin-bottom: 3px; }
+    .spec-val { font-size: 14px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+
+    /* Հարմարություններ */
+    .features-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 540px) { .features-list { grid-template-columns: repeat(2, 1fr); } }
+
+    .feature-tag {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: #1e293b;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-icon-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .desc-text {
+      font-size: 15px;
+      line-height: 1.72;
+      color: #334155;
+      margin: 0;
+    }
+
+    .map-note-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ================= ԱՋ ԿՈՂՄԻ ՊՐԵՄԻՈՒՄ ՎԱՀԱՆԱԿ ================= */
+    .sticky-sidebar {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(11, 22, 44, 0.08);
+      border: 1px solid var(--border-light);
+      position: sticky;
+      top: 78px;
+    }
+
+    .price-banner {
+      background: linear-gradient(135deg, #0b162c 0%, #16284c 100%);
+      color: #ffffff;
+      padding: 18px;
+      border-radius: 15px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .prop-price-label {
+      font-size: 12px;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .prop-price-val {
+      font-size: 30px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .no-fee-note {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-call, .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn-call:active, .btn-wa:active { transform: scale(0.98); }
+    .btn-call { background: var(--navy); color: var(--gold-soft); border: 1px solid var(--gold); }
+    .btn-wa { background: #16a34a; color: #ffffff; }
+
+    .office-info-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .office-info-box span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ================= FULLSCREEN LIGHTBOX ================= */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.98);
+      z-index: 10005;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox-overlay.open { display: flex; }
+
+    .lb-top {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 15;
+    }
+
+    .lb-close {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lb-main-img {
+      max-width: 94vw;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .gal-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.25);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+    }
+    .gal-prev { left: 12px; }
+    .gal-next { right: 12px; }
+
+    .lb-thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      max-width: 94vw;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .lb-thumb {
+      width: 60px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 6px;
+      opacity: 0.45;
+      cursor: pointer;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+    }
+    .lb-thumb.active {
+      opacity: 1;
+      border-color: var(--gold);
+    }
+
+    /* ================= ՆՄԱՆԱՏԻՊ ԱՌԱՋԱՐԿՆԵՐ ================= */
+    .similar-section {
+      max-width: 1240px;
+      margin: 12px auto 30px auto;
+      padding: 0 14px;
+    }
+    @media (min-width: 768px) { .similar-section { padding: 0 20px; } }
+
+    .similar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .similar-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .see-all-link {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 8px 13px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .similar-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) { .similar-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .similar-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .sim-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 15px rgba(11, 22, 44, 0.04);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .sim-card:hover { transform: translateY(-4px); }
+    .sim-card-img { position: relative; width: 100%; height: 190px; background: var(--navy); }
+    .sim-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sim-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(11, 22, 44, 0.88);
+      color: var(--gold-soft);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .sim-card-body { padding: 14px; }
+    .sim-price { font-size: 18px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+    .sim-title { font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+    .sim-addr { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; display: flex; align-items: center; gap: 4px; }
+    .sim-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #475569;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 8px;
+    }
+    .sim-meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* ================= ՀԵՌԱԽՈՍԻ ՆԵՐՔԵՎԻ ԿՊՉՈՒՆ ՎԱՀԱՆԱԿ (ԳԻՆ + ԶԱՆԳ + WHATSAPP) ================= */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      padding: 10px 14px;
+      box-shadow: 0 -6px 25px rgba(11, 22, 44, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 999;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (min-width: 960px) { .mobile-bottom-bar { display: none; } }
+
+    .mob-bar-price-box {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .mob-bar-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .mob-bar-price {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .mob-bar-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mob-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .mob-btn-call { background: var(--navy); color: var(--gold-soft); }
+    .mob-btn-wa { background: #16a34a; color: #ffffff; }
+
+        /* ================= EXPRESSIVE SNOWFALL ================= */
+        #snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -12px;
+      color: #ffffff;
+      user-select: none;
+      pointer-events: none;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      animation-name: snow-fall, snow-sway;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+    }
+
+    @keyframes snow-fall {
+      0% { transform: translateY(-10vh); }
+      100% { transform: translateY(108vh); }
+    }
+
+    @keyframes snow-sway {
+      0%, 100% { margin-left: 0px; }
+      50% { margin-left: 26px; }
+    }
+
+        /* ================= HEADER GARLAND LIGHTS ================= */
+        .header-garland {
+      position: relative;
+      width: 100%;
+      height: 18px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 999;
+      background-image:
+        radial-gradient(circle at 12px 4px, #ffe680 0 4px, transparent 5px),
+        radial-gradient(circle at 38px 9px, #ff595e 0 4px, transparent 5px),
+        radial-gradient(circle at 64px 4px, #f3d078 0 4px, transparent 5px),
+        radial-gradient(circle at 90px 9px, #4cc9f0 0 4px, transparent 5px),
+        radial-gradient(circle at 116px 4px, #ffd166 0 4px, transparent 5px),
+        radial-gradient(circle at 142px 9px, #ff7b54 0 4px, transparent 5px);
+      background-size: 156px 18px;
+      background-repeat: repeat-x;
+      filter: drop-shadow(0 0 6px rgba(243, 208, 120, 0.75));
+      animation: garland-twinkle 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes garland-twinkle {
+      0% { opacity: 0.78; filter: drop-shadow(0 0 4px rgba(243, 208, 120, 0.55)); }
+      100% { opacity: 1; filter: drop-shadow(0 0 10px rgba(255, 224, 102, 0.95)); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="prop-topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-btn">
+        <i data-lucide="arrow-left" class="icon-sm"></i>
+        <span id="t-back">Գլխավոր</span>
+      </a>
+      <a href="index.html" class="brand-mini">
+        <i data-lucide="building-2" class="icon-sm"></i>
+        <span>GAVAR REALTY</span>
+      </a>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="hy">ՀԱՅ</button>
+        <button class="lang-btn" data-lang="ru">РУС</button>
+        <button class="lang-btn" data-lang="en">ENG</button>
+      </div>
+    </div>
+    <div class="header-garland" aria-hidden="true"></div>
+  </header>
+
+ 
+
+  <div class="page-wrapper">
+    <!-- ՎԵՐՆԱԳԻՐ ԵՎ ՀԱՍՑԵ -->
+    <div class="listing-header">
+      <div class="listing-title-area">
+        <div class="listing-badges">
+          <span class="id-badge" id="prop-code-badge"> </span>
+          <span class="cat-top-badge" id="prop-cat-top"></span>
+        </div>
+        <h1 id="prop-title"></h1>
+        <div class="listing-address-row">
+          <i data-lucide="map-pin" class="icon-sm" style="color: #d4af37;"></i>
+          <span id="prop-address-text"></span>
+        </div>
+      </div>
+
+      <button id="copy-link-btn" class="header-share-btn">
+        <i data-lucide="share-2" class="icon-sm"></i>
+        <span id="t-share">Կիսվել</span>
+      </button>
+    </div>
+
+    <!-- ՖՈՏՈԳԱԼԵՐԵԱ (ՀԵՌԱԽՈՍԻ ՎՐԱ ՍԱՀՈՂ + ՀԱՄԱԿԱՐԳՉԻ ՎՐԱ BENTO GRID) -->
+    <div class="gallery-wrapper">
+      <!-- Mobile Swipe Carousel -->
+      <div class="mobile-photo-strip" id="mobile-photo-strip"></div>
+      <div class="mobile-counter-pill" id="mobile-counter-pill">
+        <i data-lucide="camera" class="icon-xs"></i>
+        <span id="mobile-counter-text">1 / 1</span>
+      </div>
+
+      <!-- Desktop Bento Grid -->
+      <div class="desktop-bento-grid" id="desktop-bento-grid">
+        <div class="bento-main" onclick="openLightbox(0)">
+          <img id="grid-img-0" src="" alt="Գլխավոր նկար">
+        </div>
+        <div class="bento-side" id="bento-side">
+          <div class="bento-item" onclick="openLightbox(1)"><img id="grid-img-1" src="" alt=""></div>
+          <div class="bento-item" onclick="openLightbox(2)"><img id="grid-img-2" src="" alt=""></div>
+          <div class="bento-item" onclick="openLightbox(3)"><img id="grid-img-3" src="" alt=""></div>
+          <div class="bento-item" onclick="openLightbox(4)"><img id="grid-img-4" src="" alt=""></div>
+        </div>
+      </div>
+
+      <button class="show-all-photos-btn" onclick="openLightbox(0)">
+        <i data-lucide="layout-grid" class="icon-sm"></i>
+        <span id="t-all-photos-btn">Բոլոր նկարները</span>
+      </button>
+    </div>
+
+    <!-- ՀԻՄՆԱԿԱՆ 2 ՍՅՈՒՆԱԿ -->
+    <main class="prop-container" id="property-content">
+      <div>
+        <!-- Բնութագիր -->
+        <div class="content-card">
+          <h2>
+            <span class="title-icon-box"><i data-lucide="sliders-horizontal" class="icon-md"></i></span>
+            <span id="t-specs-title">Հիմնական բնութագիր</span>
+          </h2>
+          <div class="specs-grid" id="specs-grid"></div>
+        </div>
+
+        <!-- Հարմարություններ -->
+        <div class="content-card" id="features-box">
+          <h2>
+            <span class="title-icon-box"><i data-lucide="sparkles" class="icon-md"></i></span>
+            <span id="t-features-title">Հարմարություններ</span>
+          </h2>
+          <div class="features-list" id="features-list"></div>
+        </div>
+
+        <!-- Նկարագրություն -->
+        <div class="content-card">
+          <h2>
+            <span class="title-icon-box"><i data-lucide="file-text" class="icon-md"></i></span>
+            <span id="t-desc-title">Մանրամասն նկարագրություն</span>
+          </h2>
+          <p class="desc-text" id="prop-desc"></p>
+        </div>
+
+        <!-- YANDEX ՔԱՐՏԵԶ -->
+        <div class="content-card">
+          <h2>
+            <span class="title-icon-box"><i data-lucide="map" class="icon-md"></i></span>
+            <span id="t-map-title">Գտնվելու վայրը</span>
+          </h2>
+          <div id="yandex-map" style="width: 100%; height: 360px; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; background: #f1f5f9;"></div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 12px; font-size: 12.5px; color: #64748b;">
+            <div>
+              <div class="map-note-row">
+                <i data-lucide="map-pin" class="icon-sm" style="color: #dc2626;"></i>
+                <span id="t-map-note-1">Քարտեզին նշված է գույքի տեղը</span>
+              </div>
+              <div class="map-note-row" style="margin-top: 4px;">
+                <i data-lucide="tag" class="icon-sm" style="color: #0b162c;"></i>
+                <span id="t-map-note-2">Քարտեզի գներով պիտակները մոտակա նման առաջարկներն են․</span>
+              </div>
+            </div>
+            <a id="open-ymaps-link" href="#" target="_blank" style="color: #0b162c; font-weight: 700; text-decoration: none; border-bottom: 1px dashed #0b162c; display: inline-flex; align-items: center; gap: 4px;">
+              <span id="t-open-ymaps">Բացել Yandex Maps-ում</span>
+              <i data-lucide="external-link" class="icon-sm"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Աջ սյունակ՝ Գին և Կապ -->
+      <aside class="sticky-sidebar">
+        <div class="price-banner">
+          <span class="prop-price-label" id="t-price-label">Արժեքը</span>
+          <span class="prop-price-val" id="prop-price"></span>
+        </div>
+
+        <div class="no-fee-note">
+          <i data-lucide="shield-check" class="icon-md"></i>
+          <span id="t-no-fee">Առանց միջնորդավճարի </span>
+        </div>
+
+        <div class="contact-actions">
+          <a href="tel:+37443466663" class="btn-call">
+            <i data-lucide="phone-call" class="icon-md"></i>
+            <span id="t-call-desktop">Զանգահարել՝ 043 466663</span>
+          </a>
+          <a id="wa-link-desktop" href="#" target="_blank" class="btn-wa">
+            <i data-lucide="message-circle" class="icon-md"></i>
+            <span id="t-wa-desktop">Գրել WhatsApp-ով</span>
+          </a>
+        </div>
+
+        <div class="office-info-box">
+          <span><i data-lucide="building" class="icon-xs"></i> GAVAR REALTY</span>
+          <span><i data-lucide="map-pin" class="icon-xs"></i> Կենտրոնական Հրապարակ 4</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ՆՄԱՆԱՏԻՊ ԱՌԱՋԱՐԿՆԵՐ -->
+  <section class="similar-section">
+    <div class="similar-header">
+      <h2>
+        <i data-lucide="compass" class="icon-md"></i>
+        <span id="t-similar-title">Նմանատիպ առաջարկներ</span>
+      </h2>
+      <a href="index.html" class="see-all-link">
+        <span id="t-see-all">Բոլորը</span>
+        <i data-lucide="arrow-right" class="icon-sm"></i>
+      </a>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightbox-modal">
+    <div class="lb-top">
+      <span id="lb-counter">1 / 1</span>
+      <button class="lb-close" id="lb-close"><i data-lucide="x"></i></button>
+    </div>
+    <button class="gal-arrow gal-prev" id="lb-prev"><i data-lucide="chevron-left"></i></button>
+    <img id="lb-img" class="lb-main-img" src="" alt="Մեծ նկար">
+    <button class="gal-arrow gal-next" id="lb-next"><i data-lucide="chevron-right"></i></button>
+    <div class="lb-thumbs" id="lb-thumbs"></div>
+  </div>
+
+  <!-- ՀԵՌԱԽՈՍԻ ՆԵՐՔԵՎԻ ԿՊՉՈՒՆ ՎԱՀԱՆԱԿ -->
+  <div class="mobile-bottom-bar">
+    <div class="mob-bar-price-box">
+      <span class="mob-bar-label" id="t-mob-price-label">Արժեքը</span>
+      <span class="mob-bar-price" id="mob-bar-price"></span>
+    </div>
+    <div class="mob-bar-btns">
+      <a href="tel:+37443466663" class="mob-btn mob-btn-call">
+        <i data-lucide="phone" class="icon-sm"></i>
+        <span id="t-call-mobile">Զանգել</span>
+      </a>
+      <a id="wa-link-mobile" href="#" target="_blank" class="mob-btn mob-btn-wa">
+        <i data-lucide="message-circle" class="icon-sm"></i>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+  <script src="properties-data.js"></script>
+  <script>
+    const UI_LANGS = {
+      hy: {
+        back: "Գլխավոր",
+        specsTitle: "Հիմնական բնութագիր",
+        featuresTitle: "Հարմարություններ",
+        descTitle: "Մանրամասն նկարագրություն",
+        mapTitle: "Գտնվելու վայրը",
+        mapNote1: "Քարտեզին նշված է գույքի տեղը",
+    
+        openYmaps: "Բացել Yandex Maps-ում",
+        priceLabel: "Ընդհանուր արժեք",
+        mobPriceLabel: "Արժեքը",
+        noFee: "Առանց միջնորդավճարի  ",
+        callDesktop: "Զանգահարել՝ 043 466663",
+        waDesktop: "Գրել WhatsApp-ով",
+        callMobile: "Զանգել",
+        share: "Կիսվել",
+        copied: "Պատճենվեց",
+        similarTitle: "Նմանատիպ առաջարկներ",
+        seeAll: "Բոլորը"
+      },
+      ru: {
+        back: "Главная",
+        specsTitle: "Основные характеристики",
+        featuresTitle: "Удобства",
+        descTitle: "Подробное описание",
+        mapTitle: "Расположение",
+        mapNote1: "На карте отмечено расположение объекта",
+        mapNote2: "Ценники на карте — похожие предложения рядом:",
+        openYmaps: "Открыть в Яндекс Картах",
+        priceLabel: "Стоимость",
+        mobPriceLabel: "Цена",
+        noFee: "Без комиссии и предоплаты",
+        callDesktop: "Позвонить: 043 466663",
+        waDesktop: "Написать в WhatsApp",
+        callMobile: "Позвонить",
+        share: "Поделиться",
+        copied: "Скопировано",
+        similarTitle: "Похожие предложения",
+        seeAll: "Все"
+      },
+      en: {
+        back: "Home",
+        specsTitle: "Key Specifications",
+        featuresTitle: "Amenities & Features",
+        descTitle: "Detailed Description",
+        mapTitle: "Location",
+        mapNote1: "Property location is marked on the map",
+        mapNote2: "Price tags on the map show nearby similar listings:",
+        openYmaps: "Open in Yandex Maps",
+        priceLabel: "Total Price",
+        mobPriceLabel: "Price",
+        noFee: "No agency commission or upfront fee",
+        callDesktop: "Call: 043 466663",
+        waDesktop: "Message on WhatsApp",
+        callMobile: "Call",
+        share: "Share",
+        copied: "Copied",
+        similarTitle: "Similar Properties",
+        seeAll: "View All"
+      }
+    };
+
+    // Խելացի իկոնկա ամեն բնութագրի համար
+    function getSpecIconName(label) {
+      const l = label.toLowerCase();
+      if (l.includes("մակերես") || l.includes("площад") || l.includes("area")) return "maximize-2";
+      if (l.includes("հարկ") || l.includes("этаж") || l.includes("floor")) return "layers";
+      if (l.includes("սենյակ") || l.includes("комнат") || l.includes("room")) return "door-open";
+      if (l.includes("բարձրություն") || l.includes("высот") || l.includes("height")) return "arrow-up-down";
+      if (l.includes("վիճակ") || l.includes("состоян") || l.includes("condition")) return "paintbrush";
+      if (l.includes("ավտոկայան") || l.includes("парков") || l.includes("parking")) return "car";
+      if (l.includes("նշանակ") || l.includes("назнач") || l.includes("type")) return "briefcase";
+      if (l.includes("շինություն") || l.includes("здан") || l.includes("building")) return "building-2";
+      return "check-circle-2";
+    }
+
+    // Խելացի իկոնկա ամեն հարմարության համար
+    function getFeatureIconName(feat) {
+      const f = feat.toLowerCase();
+      if (f.includes("գիծ") || f.includes("линия")) return "trending-up";
+      if (f.includes("մուտք") || f.includes("вход")) return "door-open";
+      if (f.includes("պատուհան") || f.includes("витраж") || f.includes("окн")) return "layout-grid";
+      if (f.includes("հոսանք") || f.includes("электр") || f.includes("եռաֆազ")) return "zap";
+      if (f.includes("սանհանգ") || f.includes("санузел") || f.includes("ջուր")) return "droplets";
+      if (f.includes("անվտանգ") || f.includes("охран") || f.includes("տեսախցիկ")) return "shield-check";
+      if (f.includes("գազ") || f.includes("ջեռուց") || f.includes("отопл")) return "flame";
+      if (f.includes("կահույք") || f.includes("мебел")) return "armchair";
+      if (f.includes("պատշգամբ") || f.includes("балкон")) return "sun";
+      return "check";
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const propId = params.get("id") || Object.keys(PROPERTIES_DB)[0] || "1";
+    const prop = PROPERTIES_DB[propId] || Object.values(PROPERTIES_DB)[0];
+
+    document.title = (prop.title || "Գույք") + " | GAVAR REALTY";
+    document.getElementById("prop-code-badge").textContent = "ID #" + propId;
+    document.getElementById("prop-cat-top").textContent = prop.category || "";
+    document.getElementById("prop-title").textContent = prop.title || "";
+    document.getElementById("prop-address-text").textContent = prop.address || "Գավառ";
+    document.getElementById("prop-price").textContent = prop.price || "";
+    document.getElementById("mob-bar-price").textContent = prop.price || "";
+    document.getElementById("prop-desc").textContent = prop.description || "";
+
+    const waText = encodeURIComponent(`Բարև Ձեզ, հետաքրքրված եմ GAVAR REALTY կայքի այս գույքով՝ «${prop.title}» (${prop.price})։`);
+    const waUrl = `https://wa.me/37443466663?text=${waText}`;
+    document.getElementById("wa-link-desktop").href = waUrl;
+    document.getElementById("wa-link-mobile").href = waUrl;
+
+    // ================= GALLERY (MOBILE SWIPE + DESKTOP BENTO + LIGHTBOX) =================
+    const images = (prop.images && prop.images.length > 0) ? prop.images : [""];
+    document.getElementById("t-all-photos-btn").textContent = `${images.length} նկար`;
+
+    // 1. Mobile Swipe Slides
+    const mobStrip = document.getElementById("mobile-photo-strip");
+    const mobCounterText = document.getElementById("mobile-counter-text");
+    mobCounterText.textContent = `1 / ${images.length}`;
+
+    images.forEach((src, i) => {
+      const slide = document.createElement("div");
+      slide.className = "mobile-slide";
+      slide.onclick = () => openLightbox(i);
+      slide.innerHTML = `
+        <img src="${src}" class="mobile-slide-blur" alt="">
+        <img src="${src}" class="mobile-slide-img" alt="${prop.title || ''}">
+      `;
+      mobStrip.appendChild(slide);
+    });
+
+    mobStrip.addEventListener("scroll", () => {
+      const idx = Math.round(mobStrip.scrollLeft / mobStrip.clientWidth) + 1;
+      mobCounterText.textContent = `${Math.min(Math.max(idx, 1), images.length)} / ${images.length}`;
+    });
+
+    // 2. Desktop Bento Grid
+    for (let i = 0; i < 5; i++) {
+      const imgEl = document.getElementById(`grid-img-${i}`);
+      if (imgEl) {
+        if (images[i]) {
+          imgEl.src = images[i];
+        } else {
+          imgEl.parentElement.style.display = "none";
+        }
+      }
+    }
+    if (images.length <= 1) {
+      document.getElementById("bento-side").style.display = "none";
+      document.getElementById("desktop-bento-grid").style.gridTemplateColumns = "1fr";
+    }
+
+    // 3. Fullscreen Lightbox
+    let currentIdx = 0;
+    const lbModal = document.getElementById("lightbox-modal");
+    const lbImg = document.getElementById("lb-img");
+    const lbCounter = document.getElementById("lb-counter");
+    const lbThumbs = document.getElementById("lb-thumbs");
+
+    images.forEach((src, i) => {
+      const t = document.createElement("img");
+      t.src = src;
+      t.className = "lb-thumb" + (i === 0 ? " active" : "");
+      t.onclick = () => updateLightbox(i);
+      lbThumbs.appendChild(t);
+    });
+
+    function updateLightbox(index) {
+      currentIdx = (index + images.length) % images.length;
+      lbImg.src = images[currentIdx];
+      lbCounter.textContent = `${currentIdx + 1} / ${images.length}`;
+      document.querySelectorAll(".lb-thumb").forEach((el, i) => {
+        el.classList.toggle("active", i === currentIdx);
+      });
+    }
+
+    function openLightbox(index) {
+      updateLightbox(index || 0);
+      lbModal.classList.add("open");
+    }
+
+    document.getElementById("lb-close").onclick = () => lbModal.classList.remove("open");
+    document.getElementById("lb-prev").onclick = (e) => { e.stopPropagation(); updateLightbox(currentIdx - 1); };
+    document.getElementById("lb-next").onclick = (e) => { e.stopPropagation(); updateLightbox(currentIdx + 1); };
+    lbModal.onclick = (e) => { if (e.target === lbModal) lbModal.classList.remove("open"); };
+
+    // Պարամետրեր (իկոնկաներով)
+    const specsGrid = document.getElementById("specs-grid");
+    if (prop.specs) {
+      for (const [key, val] of Object.entries(prop.specs)) {
+        const iconName = getSpecIconName(key);
+        specsGrid.innerHTML += `
+          <div class="spec-item">
+            <div class="spec-icon"><i data-lucide="${iconName}" class="icon-sm"></i></div>
+            <div>
+              <span class="spec-label">${key}</span>
+              <span class="spec-val">${val}</span>
+            </div>
+          </div>`;
+      }
+    }
+
+    // Հարմարություններ (իկոնկաներով)
+    const featuresList = document.getElementById("features-list");
+    if (prop.features && prop.features.length > 0) {
+      prop.features.forEach(feat => {
+        const iconName = getFeatureIconName(feat);
+        featuresList.innerHTML += `
+          <div class="feature-tag">
+            <span class="feature-icon-circle"><i data-lucide="${iconName}" class="icon-xs"></i></span>
+            <span>${feat}</span>
+          </div>`;
+      });
+    } else {
+      document.getElementById("features-box").style.display = "none";
+    }
+
+    // ================= YANDEX MAPS =================
+    const defaultGavarCenter = [40.3545, 45.1275];
+    const currentCoords = prop.coords || defaultGavarCenter;
+    document.getElementById("open-ymaps-link").href = `https://yandex.com/maps/?pt=${currentCoords[1]},${currentCoords[0]}&z=17&l=map`;
+
+    if (typeof ymaps !== "undefined") {
+      ymaps.ready(function () {
+        const yMap = new ymaps.Map("yandex-map", {
+          center: currentCoords,
+          zoom: 16,
+          controls: ["zoomControl", "fullscreenControl"]
+        });
+
+        const PriceBadgeLayout = ymaps.templateLayoutFactory.createClass(
+          `<div style="
+            display: inline-block;
+            background: $[properties.bgColor];
+            color: $[properties.textColor];
+            border: 2px solid $[properties.borderColor];
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+          ">$[properties.priceText]</div>`
+        );
+
+        Object.entries(PROPERTIES_DB).forEach(([id, item], idx) => {
+          const isCurrent = (id === propId);
+          const itemCoords = item.coords || [
+            defaultGavarCenter[0] + (idx * 0.0012),
+            defaultGavarCenter[1] + ((idx % 2 === 0 ? 1 : -1) * idx * 0.0014)
+          ];
+          const imgThumb = (item.images && item.images.length > 0) ? item.images[0] : "";
+
+          const placemark = new ymaps.Placemark(
+            itemCoords,
+            {
+              priceText: item.price,
+              bgColor: isCurrent ? "#dc2626" : "#0b162c",
+              textColor: isCurrent ? "#ffffff" : "#f3d078",
+              borderColor: isCurrent ? "#ffffff" : "#d4af37",
+              balloonContentBody: `
+                <div style="width: 210px; font-family: sans-serif;">
+                  ${imgThumb ? `<img src="${imgThumb}" style="width:100%; height:105px; object-fit:cover; border-radius:8px; margin-bottom:6px;">` : ""}
+                  <div style="font-size: 16px; font-weight: 900; color: #0b162c;">${item.price}</div>
+                  <div style="font-size: 12.5px; color: #334155; margin: 4px 0 8px 0;">${item.title}</div>
+                  <a href="property.html?id=${id}" style="display:block; text-align:center; background:#0b162c; color:#f3d078; text-decoration:none; padding:7px 10px; border-radius:8px; font-size:12px; font-weight:700;">
+                    ${isCurrent ? "Այս գույքն է" : "Դիտել գույքը"}
+                  </a>
+                </div>
+              `
+            },
+            {
+              iconLayout: PriceBadgeLayout,
+              iconShape: { type: "Rectangle", coordinates: [[-45, -18], [45, 18]] },
+              zIndex: isCurrent ? 999 : 100
+            }
+          );
+
+          yMap.geoObjects.add(placemark);
+        });
+      });
+    }
+
+        // Նմանատիպ առաջարկներ (Խիստ ֆիլտրված՝ ըստ ընթացիկ գույքի տեսակի)
+        const similarGrid = document.getElementById("similar-grid");
+    const similarSection = document.querySelector(".similar-section");
+
+    function normalizeKind(item) {
+      const t = (item.type || "").toLowerCase();
+      const cat = (item.category || "").toLowerCase();
+      const badge = (item.badge || "").toLowerCase();
+
+      if (t === "land" || cat.includes("հող") || badge.includes("հող")) return "land";
+      if (t === "commercial" || cat.includes("կոմերցիոն") || badge.includes("կոմերցիոն")) return "commercial";
+      if (t === "house" || t === "private" || cat.includes("առանձնատուն") || cat.includes("տուն") || badge.includes("առանձնատուն")) return "house";
+      if (t === "apartment" || t === "flat" || cat.includes("բնակարան") || badge.includes("բնակարան")) return "apartment";
+      return t;
+    }
+
+    const currentKind = normalizeKind(prop);
+    const allowedKinds = currentKind === "land"
+      ? ["land", "commercial"]
+      : [currentKind];
+
+    const filteredSimilar = Object.entries(PROPERTIES_DB)
+      .filter(([id, item]) => id !== propId && allowedKinds.includes(normalizeKind(item)))
+      .slice(0, 8);
+
+    similarGrid.innerHTML = "";
+    if (filteredSimilar.length === 0) {
+      if (similarSection) similarSection.style.display = "none";
+    } else {
+      if (similarSection) similarSection.style.display = "";
+      filteredSimilar.forEach(([id, item]) => {
+        const card = document.createElement("div");
+        card.className = "sim-card";
+        const imgSrc = (item.images && item.images.length > 0) ? item.images[0] : "";
+
+        let metaHTML = item.type === "commercial"
+          ? `<span><i data-lucide="building-2" class="icon-xs"></i> ${item.commercialType || "Կոմերցիոն"}</span>${item.area ? `<span><i data-lucide="maximize-2" class="icon-xs"></i> ${item.area}</span>` : ""}<span><i data-lucide="door-open" class="icon-xs"></i> ${item.entrance || "Առանձին մուտք"}</span>`
+          : `${item.rooms ? `<span><i data-lucide="door-open" class="icon-xs"></i> ${item.rooms} սենյակ</span>` : ""}${item.area ? `<span><i data-lucide="maximize-2" class="icon-xs"></i> ${item.area}</span>` : ""}${item.floor ? `<span><i data-lucide="layers" class="icon-xs"></i> ${item.floor}</span>` : ""}`;
+
+        card.innerHTML = `
+          <div class="sim-card-img">
+            <img src="${imgSrc}" alt="${item.title || ''}">
+            <span class="sim-badge">${item.badge || "Առաջարկ"}</span>
+          </div>
+          <div class="sim-card-body">
+            <div class="sim-price">${item.price || ""}</div>
+            <div class="sim-title">${item.title || ""}</div>
+            <div class="sim-addr"><i data-lucide="map-pin" class="icon-xs"></i> ${item.address || "Գավառ"}</div>
+            <div class="sim-meta">${metaHTML}</div>
+          </div>
+        `;
+        card.onclick = () => { window.location.href = `property.html?id=${id}`; };
+        similarGrid.appendChild(card);
+      });
+    }
+
+    // Լեզվի կառավարում
+    let currentLang = localStorage.getItem("gavar_lang") || "hy";
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("gavar_lang", lang);
+      const t = UI_LANGS[lang] || UI_LANGS.hy;
+      document.getElementById("t-back").textContent = t.back;
+      document.getElementById("t-specs-title").textContent = t.specsTitle;
+      document.getElementById("t-features-title").textContent = t.featuresTitle;
+      document.getElementById("t-desc-title").textContent = t.descTitle;
+      document.getElementById("t-map-title").textContent = t.mapTitle;
+      document.getElementById("t-map-note-1").textContent = t.mapNote1;
+      document.getElementById("t-map-note-2").textContent = t.mapNote2;
+      document.getElementById("t-open-ymaps").textContent = t.openYmaps;
+      document.getElementById("t-price-label").textContent = t.priceLabel;
+      document.getElementById("t-mob-price-label").textContent = t.mobPriceLabel;
+      document.getElementById("t-no-fee").textContent = t.noFee;
+      document.getElementById("t-call-desktop").textContent = t.callDesktop;
+      document.getElementById("t-wa-desktop").textContent = t.waDesktop;
+      document.getElementById("t-call-mobile").textContent = t.callMobile;
+      document.getElementById("t-share").textContent = t.share;
+      document.getElementById("t-similar-title").textContent = t.similarTitle;
+      document.getElementById("t-see-all").textContent = t.seeAll;
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-lang") === lang));
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+    });
+
+    document.getElementById("copy-link-btn").addEventListener("click", () => {
+      navigator.clipboard.writeText(window.location.href);
+      document.getElementById("t-share").textContent = UI_LANGS[currentLang].copied;
+      setTimeout(() => { document.getElementById("t-share").textContent = UI_LANGS[currentLang].share; }, 2000);
+    });
+
+    applyLang(currentLang);
+
+    if (typeof lucide !== "undefined") {
+      lucide.createIcons();
+    }
+  </script>
+  <script src="translator.js"></script>
+  <div id="snow-layer" aria-hidden="true"></div>
+  <script>
+    (function () {
+      const snowLayer = document.getElementById("snow-layer");
+      if (!snowLayer) return;
+
+      const isMobile = window.innerWidth < 640;
+      const count = isMobile ? 28 : 55;
+      const glyphs = ["❄", "•", "✦"];
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = glyphs[i % glyphs.length];
+
+        const size = isMobile
+          ? (10 + Math.random() * 10)
+          : (12 + Math.random() * 14);
+        const left = Math.random() * 100;
+        const fallDuration = 7 + Math.random() * 8;
+        const swayDuration = 3 + Math.random() * 3.5;
+        const delay = -(Math.random() * fallDuration);
+        const opacity = 0.55 + Math.random() * 0.45;
+
+        flake.style.left = `${left}%`;
+        flake.style.fontSize = `${size}px`;
+        flake.style.opacity = opacity.toFixed(2);
+        flake.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+        flake.style.animationDelay = `${delay}s, ${delay}s`;
+
+        snowLayer.appendChild(flake);
+      }
+    })();
+  </script>
+
+</body>
+</html>
