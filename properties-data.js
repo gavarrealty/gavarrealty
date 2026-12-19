@@ -164,10 +164,51 @@ description:[
         "Շինության տիպ": "Քարե",
         "Առավելություն": "Ավտոտնակով"
       },
-      features: ["Ավտոտնակ","Մշտական ջուր",   "Բնական գազ", "Ավտոտնակ", "Արևկողմ"],
+      features: ["Ավտոտնակ","Մշտական ջուր",   "Բնական գազ",  "Արևկողմ"],
       description: "վաճառվում է կապիտալ վերանորոգված 3 սենյականոց բնակարան` սեփական ավտոտնակի տարածքով : Առանց միջնորդավճարի։"
     },
   
+
+
+    "24": {
+      order:11,
+      type: "apartment",
+      rooms: "3",
+      area: "76 քմ",
+      floor: "4/4 հարկ",
+      title: "3 Սենյականոց ընդարձակ բնակարան",
+      category: "Բնակարան • Վաճառք",
+      price: "20,500$",
+      numericPrice: 20500,
+      address: "Գավառ, Ազատության Փողոց ",
+      isFestive: true,
+      badge: "Վաճառվում է",
+      extraBadge: "",
+      coords: [40.365952, 45.130605],
+      images: [
+        "images/arm1.jpeg",
+        "images/arm2.jpeg",
+        "images/arm3.jpeg",
+        "images/arm4.jpeg",
+        "images/arm5.jpeg",
+        "images/arm6.jpeg",
+        "images/arm7.jpeg",
+        "images/arm8.jpeg",
+        "images/arm9.jpeg",
+        "images/arm10.jpeg",
+        "images/arm11.jpeg",
+              ],
+      specs: {
+        "Սենյակներ": "3",
+        "Մակերես": "76 քմ",
+        "Հարկ": "4 / 4",
+        "Շինության տիպ": "Քարե"
+      },
+      features: ["Հարմար դիրք","Ջուր","Էլեկտրաէներգիա", "Խաղահրապարակ","Արևկողմ" ],
+      description: "Շտապ վաճառվում է 3 սենյականոց բնակարան "
+    },
+  
+
     "2": {
       type: "apartment",
       rooms: "2",
