@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GAVAR REALTY | Անշարժ գույք Գավառում</title>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="icon" type="image/jpeg" href="images/headerlogonew.jpeg">
+  <link rel="apple-touch-icon"  href="images/headerlogonew.jpeg">
+
   <style>
     :root {
       --navy: #0b162c;
@@ -1380,7 +1383,15 @@ footer {
           if (itemPrice > maxPrice) return false;
         }
         return true;
+      })
+      .sort(([, a],[, b])=>{
+        const orderA = typeof a.order === "number" ? a.order: 0;
+        const orderB = typeof b.order === "number" ? b.order: 0;
+        return orderB - orderA; 
+
       });
+      
+      
 
       // Ստուգում ենք՝ արդյո՞ք «Բոլորը» ռեժիմն է առանց կատեգորիայի ընտրության
       const isDefaultAllView = (filterType === "all" && searchCat === "all" && searchType === "all" && !maxPrice);
